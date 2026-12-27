@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>慢慢岛 · 掌心的小点心</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#273e34;font:16px/1.7 "Microsoft Yahei UI",sans-serif}
+main,header,footer{width:min(1060px,91vw);margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:1em;color:#4e6258;font-size:14px;padding:22px 0;border-bottom:1px solid #c5cdbd}
+b{color:#2a493d;letter-spacing:.05em}header b{font-size:18px}article{padding:42px 0;display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:center}
+h1,h2{font-family:"Songti SC","SimSun",serif;line-height:1.3;margin:.36em 0;color:#214a3b}h1{font-size:clamp(34px,4vw,48px)}h2{font-size:32px}p{margin:10px 0 22px;color:#46594e}
+small{font-size:14px;letter-spacing:.05em;color:#8b492d;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:600;border:1px solid #9caf98;border-radius:10px;background:transparent;color:#254338;cursor:pointer;padding:9px 16px;min-height:44px}
+button:hover{background-color:#e6eddf}button[aria-pressed=true]{background:#244d40;color:#fff;border-color:#244d40}
+:focus-visible{outline:3px solid #ab5828;outline-offset:4px}
+figure{margin:0;background:white;border-radius:26px;min-height:400px;display:grid;place-items:center;padding:14px 16px}video{width:auto;max-width:100%;max-height:360px}
+#tip{font-size:14px;min-height:50px;margin:18px 0 0}
+aside{border-radius:22px;background:#e2eadc;padding:22px 30px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+aside>div:first-child{flex:0 0 32%}aside>div:last-child{flex:1;min-width:0} #modes button{padding-inline:13px}section img{margin:auto}aside h2{font-size:26px}aside p{font-size:14px;margin:5px 0}audio{width:100%;height:43px;margin-top:13px}
+aside button{font-size:15px;padding:6px 14px}
+section{padding:40px 0 25px}img{display:block;max-width:100%;border-radius:18px}footer{border-top:1px solid #c5cdbd;border-bottom:0}
+@media(min-width:721px){#sounds{display:grid;grid-template-columns:repeat(5,1fr)}#sounds button{padding-inline:6px}}
+@media(max-width:950px){article{gap:23px;grid-template-columns:1fr 1fr}figure{min-height:260px}aside{display:block}aside nav{margin-top:15px}}
+@media(max-width:720px){#modes,#sounds{display:grid;grid-template-columns:repeat(2,1fr)}#sounds{grid-template-columns:repeat(2,1fr)}article{display:block;padding:24px 0}figure{margin-top:12px;min-height:215px;padding:6px}button{font-size:15px;padding:7px 11px}aside{padding:16px}header,footer{font-size:12px;flex-wrap:wrap}header b{font-size:16px}section{padding:22px 0}h2{font-size:24px}}
+</style>
+<header><b>SlowDesk　慢慢岛</b><span>Windows 实录　/　1.0 RC2</span></header>
+<main>
+<article>
+<div>
+<small id="index"></small><h1 id="title"></h1>
+<p id="detail"></p>
+<nav id="modes" aria-label="切换实录"></nav>
+<p id="tip" aria-live="polite"></p>
+</div>
+<figure><video id="movie" controls playsinline loop aria-label="慢慢岛桌面实录"></video></figure>
+</article>
+<aside><div><h2>给此刻配一点声音</h2><p>前四段是 24 秒环境混音。其余为四种零食与两种水声，可单独试听。</p><p>视频配有动作声，点击后播放。白底区域在桌面上透明。</p></div>
+<div><nav id="sounds" aria-label="切换试听"></nav><audio id="track" controls preload="metadata" aria-label="试听混音"></audio></div></aside>
+<section><small>绘制原稿　/　动作分镜</small><h2>从闻一闻，到最后一小口</h2>
+<p>前四行依次是麦芽、太妃、云朵和米糕。最后一行是米糕的视线跟随。</p>
+<img src="@SHEET@" alt="猫、小狗、小白羊和垂耳兔的进食与视线分镜">
+</section>
+</main>
+<footer>左击托盘进入互动，右击伙伴选择「亲手喂食」。<span>声音默认关闭，可从「声音」单独开启。</span></footer>
+<script>
+const data=@FILES@;
+const clips=[
+['lamb','云朵','春天的第一口草','小白羊凑近三叶草，低头吃上三小口，慢慢抬起脸来。','选「小白羊 · 云朵」和「春暖花开」。右击伙伴选「亲手喂食」，把草叶拖到它嘴边。'],
+['dog','太妃','等一块小饼干','太妃歪过头，前爪轻轻抬起来。饼干越吃越小，尾巴还在摇。','在「只留桌宠」里试试。轻点饼干，太妃也能自己接住。'],
+['malt','麦芽','树下的小鱼干','把小鱼干递给麦芽。它会凑过来，眯一下眼，胡须随咀嚼轻轻起伏。','拖偏了就松手，零食会回到原位。也可以直接选「分享小鱼干」。'],
+['rabbit','米糕','萝卜脆生生','先从脸旁慢慢划过，看看长耳朵怎样跟着动，再递上一根胡萝卜。','选择「垂耳兔 · 米糕」。投喂不消耗花园收获。'],
+['water','池塘','听见一朵小水花','点破一颗泡泡，再让纸船慢慢游进池塘，两次接触会发出不同的水声。','在完整花园中右击伙伴选择「吹泡泡」或「池塘放纸船」。']];
+const by=id=>document.getElementById(id);
+function buttons(id,rows,select){
+ const el=by(id);
+ function run(i,start){
+  [...el.children].forEach((btn,k)=>btn.setAttribute('aria-pressed',k===i));
+  select(rows[i],i,start);
+ }
+ rows.forEach((row,i)=>{const b=document.createElement('button');b.textContent=row[1];b.onclick=()=>run(i,true);el.appendChild(b)});
+ run(0,false);
+}
+buttons('modes',clips,([key,short,title,detail,tip],i,start)=>{
+ by('title').textContent=title;by('detail').textContent=detail;by('tip').textContent=tip;
+ const v=by('movie');v.poster=data[key+'.png'];v.src=data[key+'.mp4'];v.setAttribute('aria-label',title+'实录');
+ by('index').textContent='0'+(i+1)+'   /   05　　 '+(i===1||i===3?'360 × 200':'480 × 360');
+ if(start)v.play().catch(()=>{});
+});
+by('movie').volume=.55;
+by('track').volume=.45;
+by('movie').addEventListener('play',()=>by('track').pause());
+by('track').addEventListener('play',()=>by('movie').pause());
+buttons('sounds',[['rain','雨夜书房'],['forest','清晨森林'],['coffee','午后咖啡'],['sea','海边放空'],['crisp','小鱼干'],['biscuit','狗饼干'],['leaf','三叶草'],['carrot','胡萝卜'],['pond','水花'],['bubble','泡泡']],([key,title],i,start)=>{
+ const a=by('track');a.src=data[key+'.wav'];a.setAttribute('aria-label',title+'试听');if(start)a.play().catch(()=>{});
+});
+</script></html>

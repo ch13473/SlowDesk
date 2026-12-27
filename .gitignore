@@ -1,0 +1,9 @@
+/.local/
+/build/
+/out/
+/dist/
+*.user
+.vs/
+__pycache__/
+*.pyc
+SlowDeskData/
