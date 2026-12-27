@@ -1,11 +1,6 @@
-<h1 align="center">SlowDesk · 慢慢岛</h1>
+<p align="center"><img width="100%" src="docs/gallery/cover.jpg" alt="SlowDesk 慢慢岛，苹果树下的麦芽和小狗太妃、小白羊云朵、垂耳兔米糕"></p>
 
-<p align="center">一座住在 Windows 桌面角落的手绘小岛</p>
-<p align="center"><strong>Windows x64 · 1.0.0 RC2 · 四位伙伴 · 六处风景 · 离线运行</strong></p>
-
-<p align="center">
-  <img src="docs/gallery/lamb.gif" width="480" alt="春暖花开的小院里，云朵凑过来吃掉手中的三叶草">
-</p>
+<p align="center"><strong><a href="https://github.com/ch13473/SlowDesk/releases/download/v1.0.0-rc2/SlowDesk-1.0.0-rc2-windows-x64.zip">下载 Windows x64 便携版</a></strong>　·　<a href="https://github.com/ch13473/SlowDesk/releases/tag/v1.0.0-rc2">RC2 更新与校验</a>　·　<a href="docs/V08.md">中文使用手册</a></p>
 
 <p align="center"><a href="#start">开始使用</a> · <a href="#pets">认识伙伴</a> · <a href="#scenes">挑选风景</a> · <a href="#focus">专注与放松</a> · <a href="#audio">声音与音乐</a> · <a href="#build">源码构建</a></p>
 
@@ -16,7 +11,7 @@ SlowDesk 是一款用 C++20 和 Win32 编写的桌面伴侣。默认待在右下
 <a id="start"></a>
 ## 第一次把小岛放到桌面
 
-1. 使用 Windows x64 便携包时，先完整解压到可写的新文件夹，再双击 `SlowDesk.exe`。如果从 GitHub 的 **Code → Download ZIP** 下载，拿到的是源码，需先[构建](#build)。
+1. 下载 [Windows x64 便携包](https://github.com/ch13473/SlowDesk/releases/download/v1.0.0-rc2/SlowDesk-1.0.0-rc2-windows-x64.zip) 后，先完整解压到可写的新文件夹，再双击 `SlowDesk.exe`。如果从 GitHub 的 **Code → Download ZIP** 下载，拿到的是源码，需先[构建](#build)。
 2. 在任务栏通知区域找到橘猫图标。看不到时展开隐藏图标。**左击橘猫**切换互动与穿透，**右击橘猫**打开总菜单。
 3. 右击托盘 → **伙伴、风景与花园 → 选择伙伴 → 小白羊 · 云朵**，再到同一个菜单里的 **更换风景 → 春暖花开**。
 4. 在互动模式下右击桌面上的云朵，选 **亲手喂食**。把三叶草拖到脸旁，松开鼠标，看它吃完三小口。想听咀嚼声，先选 **声音 → 环境与音乐**。
@@ -25,6 +20,8 @@ SlowDesk 是一款用 C++20 和 Win32 编写的桌面伴侣。默认待在右下
 
 <a id="pets"></a>
 ## 四位伙伴
+
+<p align="center"><img src="docs/gallery/lamb.gif" width="480" alt="云朵在春日小院里接过三叶草"></p>
 
 | 伙伴 | 长按约半秒再松手 | 追逐的玩具 | 最喜欢的零食 |
 | --- | --- | --- | --- |
