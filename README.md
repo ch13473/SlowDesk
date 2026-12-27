@@ -1,6 +1,6 @@
 <p align="center"><img width="100%" src="docs/gallery/cover.jpg" alt="SlowDesk 慢慢岛，苹果树下的麦芽和小狗太妃、小白羊云朵、垂耳兔米糕"></p>
 
-<p align="center"><strong><a href="https://github.com/ch13473/SlowDesk/releases/download/v1.0.0-rc2/SlowDesk-1.0.0-rc2-windows-x64.zip">下载 Windows x64 便携版</a></strong>　·　<a href="https://github.com/ch13473/SlowDesk/releases/tag/v1.0.0-rc2">RC2 更新与校验</a>　·　<a href="docs/V08.md">中文使用手册</a></p>
+<p align="center"><strong><a href="https://github.com/ch13473/SlowDesk/releases/download/v1.0.0-rc4/SlowDesk-1.0.0-rc4-windows-x64.zip">下载 RC4 · Windows x64 便携版</a></strong>　·　<a href="https://github.com/ch13473/SlowDesk/releases/tag/v1.0.0-rc4">RC4 先行版与校验</a>　·　<a href="docs/V08.md">中文使用手册</a></p>
 
 <p align="center"><a href="#start">开始使用</a> · <a href="#pets">认识伙伴</a> · <a href="#scenes">挑选风景</a> · <a href="#focus">专注与放松</a> · <a href="#audio">声音与音乐</a> · <a href="#build">源码构建</a></p>
 
@@ -8,10 +8,20 @@
 
 SlowDesk 是一款用 C++20 和 Win32 编写的桌面伴侣。默认待在右下角，**鼠标穿透、声音关闭**。无需账号，花园、计时、动画和内置音乐都能离线使用。
 
+## RC4 · 四季来信
+
+从 RC2 升级，可以先试试夜里的森林。打开互动，点一下左边的杉树，等两秒，萤火就会聚成一颗心。
+
+<p align="center"><img src="docs/gallery/rc4/forest.gif" width="448" alt="夜幕下，萤火虫在米糕头顶聚成一颗心"></p>
+
+这次更新包含 RC3 的苹果树与麦芽重绘，也换上了另外五处风景的新底图。四位伙伴有各自的招呼动作，六处风景都藏了一段可以亲手触发的小动画。查看[彩蛋与操作指南](docs/RC4.md)。
+
+**升级前**请从托盘退出旧版，备份原目录。解压到新文件夹后，如需继承进度，将旧版 `SlowDeskData` 整个复制到新程序旁，再启动。请保留原存档，两版分开使用。
+
 <a id="start"></a>
 ## 第一次把小岛放到桌面
 
-1. 下载 [Windows x64 便携包](https://github.com/ch13473/SlowDesk/releases/download/v1.0.0-rc2/SlowDesk-1.0.0-rc2-windows-x64.zip) 后，先完整解压到可写的新文件夹，再双击 `SlowDesk.exe`。如果从 GitHub 的 **Code → Download ZIP** 下载，拿到的是源码，需先[构建](#build)。
+1. 下载 [Windows x64 便携包](https://github.com/ch13473/SlowDesk/releases/download/v1.0.0-rc4/SlowDesk-1.0.0-rc4-windows-x64.zip) 后，先完整解压到可写的新文件夹，再双击 `SlowDesk.exe`。如果从 GitHub 的 **Code → Download ZIP** 下载，拿到的是源码，需先[构建](#build)。
 2. 在任务栏通知区域找到橘猫图标。看不到时展开隐藏图标。**左击橘猫**切换互动与穿透，**右击橘猫**打开总菜单。
 3. 右击托盘 → **伙伴、风景与花园 → 选择伙伴 → 小白羊 · 云朵**，再到同一个菜单里的 **更换风景 → 春暖花开**。
 4. 在互动模式下右击桌面上的云朵，选 **亲手喂食**。把三叶草拖到脸旁，松开鼠标，看它吃完三小口。想听咀嚼声，先选 **声音 → 环境与音乐**。
@@ -32,7 +42,7 @@ SlowDesk 是一款用 C++20 和 Win32 编写的桌面伴侣。默认待在右下
 
 | 抱起云朵 | 递给太妃一块饼干 |
 | :---: | :---: |
-| ![云朵被提起，四肢随方向摆动，松开后落地](docs/gallery/lift.gif) | ![太妃靠近饼干，抬起前爪，分三口吃完](docs/gallery/dog.gif) |
+| ![云朵被提起，四肢随方向摆动，松开后落地](docs/gallery/lift.gif) | ![太妃靠近饼干，抬起前爪，分三口吃完](docs/gallery/rc4/dog.gif) |
 
 ### 试试它们的反应
 
@@ -56,15 +66,28 @@ SlowDesk 是一款用 C++20 和 Win32 编写的桌面伴侣。默认待在右下
 
 | 苹果树下 | 风车草原 | 萤火森林 |
 | :---: | :---: | :---: |
-| ![果树、麦芽和成熟的菜畦](docs/gallery/orchard.png) | ![太妃身后的风车和草屋](docs/gallery/meadow.png) | ![米糕身后的林间木屋](docs/gallery/forest.png) |
+| ![树下的麦芽与落下的苹果](docs/gallery/rc4/orchard.png) | ![太妃身后的风车和草屋](docs/gallery/rc4/meadow.png) | ![米糕身后的林间木屋](docs/gallery/rc4/forest.png) |
 | **初雪木屋** | **春暖花开** | **秋色璀璨** |
-| ![云朵与积雪小屋](docs/gallery/snow.png) | ![粉色花树下的云朵](docs/gallery/spring.png) | ![红叶南瓜与太妃](docs/gallery/autumn.png) |
+| ![云朵与积雪小屋](docs/gallery/rc4/snow.png) | ![一朵樱花落在米糕头顶](docs/gallery/rc4/spring.png) | ![红叶南瓜与太妃](docs/gallery/rc4/autumn.png) |
+
+### 点哪里，会发生什么？
+
+| 风景 | 互动模式下试一试 |
+| --- | --- |
+| 苹果树下 | 点树冠，等苹果在茶桌下方停稳，再点苹果收进篮子。 |
+| 风车草原 | 点风车让叶片加速，草籽会随风卷过草坡。 |
+| 萤火森林 | 点杉树召来萤火。切到预览夜晚，看光点聚拢又散开。 |
+| 初雪木屋 | 慢慢点三次雪松，给雪人添上脑袋、帽子和围巾。第四次重新开始。 |
+| 春暖花开 | 趁伙伴坐好时点樱花树，看看花朵停在哪里。 |
+| 秋色璀璨 | 点枫树，留意茶桌下的落叶，有只小刺猬会探头。 |
+
+建议选择「完整慢慢岛」体验。彩蛋不影响作物库存，换景后会重置。独立桌宠模式与自定义底图没有这些场景彩蛋。
 
 ### 从白天到雨夜
 
 在 **伙伴、风景与花园 → 天气与昼夜** 选择晴天、小雨或轻风。雪景中的降水会变成轻雪。昼夜可以跟随本地时间，也可以预览白天、黄昏或夜晚。天气由程序模拟。
 
-<p align="center"><img src="docs/gallery/rainy.png" width="480" alt="苹果树下的雨夜，云朵卧在软垫上，窗灯照亮池塘"></p>
+<p align="center"><img src="docs/gallery/rc4/rainy.png" width="480" alt="苹果树下的雨夜，麦芽在书桌边陪读，窗灯照亮池塘"></p>
 
 想复现上图，先选「苹果树下」和云朵，再选「小雨」「预览夜晚」，最后右击云朵选「铺垫小睡」。如果还想听雨，在声音菜单开启环境声并选择「雨夜书房」。
 
@@ -149,7 +172,7 @@ SlowDesk 是一款用 C++20 和 Win32 编写的桌面伴侣。默认待在右下
 ./tools/package.ps1
 ```
 
-构建脚本会执行 CTest。生成的程序位于 `build/v08/SlowDesk.exe`，便携包位于 `dist/SlowDesk-1.0.0-rc2.zip`。运行时资源已随源码提供，无需重新绘制或下载音频。需要桌面功能回归时，先退出其他 SlowDesk 实例，安装 Python 3，再运行 `./tools/verify08.ps1`。
+构建脚本会执行 CTest。生成的程序位于 `build/rc4/SlowDesk.exe`，便携包位于 `dist/SlowDesk-1.0.0-rc4.zip`。运行时资源已随源码提供，无需重新绘制或下载音频。需要桌面功能回归时，先退出其他 SlowDesk 实例，安装 Python 3，再运行 `python tests/rc4_walk.py` 检查两条渲染路径下的场景互动，或用 `python tests/release.py` 检查便携包。
 
 | 目录 | 内容 |
 | --- | --- |
@@ -161,23 +184,15 @@ SlowDesk 是一款用 C++20 和 Win32 编写的桌面伴侣。默认待在右下
 
 默认使用 CPU 分层窗口。可在「渲染与素材」试用 GPU 合成路径，仅本次运行生效。「帧率」支持安静 8 / 12 / 15 FPS、互动 24 / 30 FPS 和自适应省电。
 
-### 一次日常使用采样
+### RC4 运行与测试
 
-Windows 10 19045，16 个逻辑处理器，默认 CPU 路线，Release 同源测试程序。各场景单独启动并采样 8 秒，声音组在混音后、写入设备前置零。
+在本机短时检查中，默认 CPU 路线逐个切换场景并触发互动时，进程工作集约为 28–42 MB。实际占用随缩放、显示模式、音频与显卡驱动而变。数字仅供参考，不能代表长时间常驻表现。
 
-| 场景 | 平均进程工作集 | 每秒平均画面提交 |
-| --- | ---: | ---: |
-| 独立桌宠，自适应省电 | 17.74 MB | 8.87 |
-| 完整花园 | 25.57 MB | 15.00 |
-| 雨夜自习，开启混音 | 27.92 MB | 15.00 |
-| 春日花园，给云朵喂食并开启混音 | 30.91 MB | 30.00 |
-| 隐藏，静音 | 17.07 MB | 0 |
-
-以上是短时样本，无法据此推断长时间常驻表现。RC2 为未签名候选版。Windows 11、混合 DPI 双屏和真实设备切换仍需更多验证。
+先行版未签名。混合 DPI 多屏和不同音频设备切换仍需更多实机反馈。
 
 ## 关于画面与许可
 
-场景底图由生成式绘图工具辅助制作，伙伴和道具由项目代码绘制。动图来自实际程序录屏，白色衬底在桌面上透明。六景图及部分动作沿用早期版本实录，界面细节以 RC2 为准。
+场景底图由生成式绘图工具辅助制作，伙伴和道具由项目代码绘制。六景图、森林比心、雨夜陪读与太妃吃饼干取自 RC4 实机画面。其余部分动作图与封面沿用早期版本。桌面上的小岛四周透明。
 
 项目尚未指定开源许可证。第三方录音的授权以各自来源页为准，不延伸到项目代码、美术或音乐。
 

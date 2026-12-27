@@ -71,6 +71,11 @@ LRESULT App::query(WPARAM n,LPARAM arg){
     case 78:return play.view.dishY();
     case 79:return play.view.carryingFood;
     case 80:return int(play.view.biteAt*1000);
+    case 84:return LRESULT(play.view.leaves*1000);
+    case 85:return play.view.snowStage;
+    case 86:return LRESULT(play.view.millPhase*10000);
+    case 83:return LRESULT(play.view.pickAppleAt*1000);
+    case 82:return LRESULT(play.view.appleAt*1000);
     case 81:return int(play.view.reach*100);
     case 75:return int(play.view.stretch*100);
     case 60:return study.state().remaining;

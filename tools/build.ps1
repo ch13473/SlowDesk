@@ -1,4 +1,4 @@
-param([string]$Folder="build/v08",[switch]$ToolchainOnly)
+param([string]$Folder="build/rc4",[switch]$ToolchainOnly)
 $ErrorActionPreference='Stop'
 Set-Location (Split-Path -Parent $PSScriptRoot)
 $private=Join-Path $PWD '.local\native'

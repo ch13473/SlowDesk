@@ -107,6 +107,7 @@ void App::layout(){
         if(state.reload){safe=false;store.log("assets reloaded");}
         if(!surface||surface->gpu!=candidate->gpu)store.log(candidate->gpu?"renderer B":"renderer A");
         surface.swap(candidate);
+        play.view.externalGarden=surface->scene->customGround;
         ++frames;refresh=false;
     }
     screen=target;g=next;p.full=fullscreen(screen.handle,control);

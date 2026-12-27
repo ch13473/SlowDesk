@@ -3,7 +3,7 @@ from pathlib import Path
 import ctypes as c
 import json
 
-src = Path('out/v08')
+src = Path('out/rc4')
 dest = Path('resources')
 api = c.windll.cabinet
 handle = c.c_void_p()

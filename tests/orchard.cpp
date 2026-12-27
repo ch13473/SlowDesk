@@ -1,5 +1,6 @@
 #include "app/play.hpp"
 #include "scene.hpp"
+#include "orchard_motion.hpp"
 #include "orchard.hpp"
 #include "graphics/atlas.hpp"
 #include <source_location>
@@ -75,6 +76,39 @@ int main()try{
     offer.animate(21.,false);check(o.activity==life::Free);
     using namespace orchard;
     Session state;
+    check(v.spot(151,111)==life::Canopy);
+    state.policy.interactive=true;
+    state.clock.elapsed=10;
+    p.click(life::Canopy,state);
+    check(v.appleAt==10);
+    state.clock.elapsed=10.8;p.click(life::Canopy,state);
+    check(v.appleAt==10&&v.leaves==10.8);
+    check(bough::fruit(.94,0).y==233&&bough::fruit(1.15,0).y==217);
+    check(bough::fruit(2,0).shadow==1&&bough::fruit(4.8,0).opacity==0);
+    check(bough::fruit(5.6,0).y==111);
+    p.animate(12.3,false);check(v.spot(114,233)==life::GroundApple);
+    state.clock.elapsed=12.3;
+    auto revision=v.game.revision;
+    p.click(life::GroundApple,state);
+    check(v.pickAppleAt==12.3&&!v.area(life::GroundApple).w&&v.game.revision==revision);
+    state.settings.zone=1;p.style(state.settings);p.click(life::Canopy,state);
+    check(v.appleAt<0&&v.leaves==12.3);
+    for(int i=1;i<6;i++){
+        state.settings.zone=i;p.style(state.settings);
+        check(v.spot(100,88)==life::Canopy);
+        state.clock.elapsed+=1;
+        p.click(life::Canopy,state);
+        check(v.leaves==state.clock.elapsed&&v.game.revision==revision);
+        if(i==3){
+            check(v.snowStage==1);
+            p.click(life::Canopy,state);check(v.snowStage==1);
+            for(int j:{2,3,1}){
+                state.clock.elapsed+=.5;p.click(life::Canopy,state);check(v.snowStage==j);
+            }
+        }else check(!v.snowStage);
+    }
+    state.settings.zone=0;p.style(state.settings);
+    check(v.leaves<0&&v.millBoost==0&&!v.snowStage);
     for(int zone=0;zone<6;zone++)for(int pet=0;pet<4;pet++){
         state.command(400+zone);state.command(410+pet);
         check(state.settings.zone==zone&&state.settings.pet==pet);
@@ -88,7 +122,7 @@ int main()try{
         DogRest,DogStride,DogTurn,DogStand,DogStretch,DogNuzzle,DogSettle,DogSleep,DogGreet,
         LambRest,LambStride,LambTurn,LambStand,LambStretch,LambNuzzle,LambSettle,LambSleep,LambGreet,
         RabbitRest,RabbitStride,RabbitTurn,RabbitStand,RabbitStretch,RabbitNuzzle,RabbitSettle,RabbitSleep,RabbitGreet,
-        Meadow,Forest,Snow,Spring,Autumn,Toy,Treat,FloatBubble,Raft,Pillow,Flurry,Wash,Watch,Study,Carry,DogCarry,LambCarry,RabbitCarry,Cover,Nibble,DogNibble,LambNibble,RabbitNibble,DogWatch,LambWatch,RabbitWatch,Portion}){
+        Meadow,Forest,Snow,Spring,Autumn,Toy,Treat,FloatBubble,Raft,Pillow,Flurry,Wash,Watch,Study,Carry,DogCarry,LambCarry,RabbitCarry,Cover,Nibble,DogNibble,LambNibble,RabbitNibble,DogWatch,LambWatch,RabbitWatch,Portion,Sprig,Drift,OrchardApple,AppleShade,FollowApple,Rotor,WinterGuest,Hedge,Sakura,GlowBug,DogCurious,LambCurious,RabbitCurious}){
         for(int j=0;j<clip.count;j++){
             ++frames;
             atlas.load(s,clip,j,1.,j%2,0);

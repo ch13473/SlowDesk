@@ -54,6 +54,9 @@ Scene::Scene(double factor,int zone,bool solo):scale(factor),compact(solo){
         case PlotA:case PlotB:case PlotC:case PlotD:case Can:case Berry:case Fruit:case CarrotArt:
         case Hamper:case Pane:case Fly:case Ring0:case Ring1:case Ring2:case Ring3:case SkyDisk:
         case Drizzle:case Dew:case Grain:case BubbleArt:case BoatArt:case SeasonBit:case BookmarkArt:
+        case Twig0:case Twig1:case Twig2:case Twig3:case Leaf0:case Leaf1:case Leaf2:
+        case Windfall:case WindfallShade:
+        case Sails:case SnowFigure:case Quills:case Blossom:case FireLight:
         case PinLight:case WindLine:case Fish:case FishTail:
             sprites[id].w=sprites[id].h=1;sprites[id].pixels.resize(1);return true;
         default:return false;
@@ -92,6 +95,11 @@ Scene::Scene(double factor,int zone,bool solo):scale(factor),compact(solo){
         a.curve(64,6,73,9,65,16,61,12,0xfffce2,1,199);
         a.curve(25,18,36,18,43,12,52,12,0xfffce2,1,158);
     });
+    for(auto slot:{Twig0,Twig1,Twig2,Twig3})init(slot,Sprig);
+    for(auto slot:{Leaf0,Leaf1,Leaf2})init(slot,Drift);
+    init(Sails,Rotor);init(SnowFigure,WinterGuest);init(Quills,Hedge);
+    init(Blossom,Sakura);init(FireLight,GlowBug);
+    init(Windfall,OrchardApple);init(WindfallShade,AppleShade);
     init(Fruit,Red);init(CarrotArt,Root);init(Hamper,Basket);init(Glow,Warmth);
     init(Pane,Lamp);init(Fly,Firefly);init(SkyDisk,Sun);
     for(auto slot:{Ring0,Ring1,Ring2,Ring3})init(slot,Rings);

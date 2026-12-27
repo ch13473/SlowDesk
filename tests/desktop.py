@@ -70,7 +70,7 @@ def launch(route,base=None):
             with launch(route,folder) as process:
                 yield process
         return
-    folder=Path(os.environ.get('SLOWDESK_BIN',str(root/'build/v08')))
+    folder=Path(os.environ.get('SLOWDESK_BIN',str(root/'build/rc4')))
     exe=folder/'SlowDeskProbe.exe'
     assert not user.FindWindowW('SlowDesk.Stage3.Probe',None)
     start=time.perf_counter()

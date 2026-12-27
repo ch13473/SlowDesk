@@ -1,7 +1,7 @@
 """Launch only the unpacked shipping executable. Never send commands to other instances."""
 from desktop import *
 import tempfile,zipfile
-package=root/'dist/SlowDesk-1.0.0-rc2.zip'
+package=root/'dist/SlowDesk-1.0.0-rc4.zip'
 def control():return user.FindWindowW('SlowDesk.Controller',None)
 def canvas():return user.FindWindowW('SlowDesk.Scene',None)
 def visible(hwnd):return bool(hwnd and user.IsWindowVisible(H(hwnd)))
@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory(dir=out,prefix='便携版 测试 ') as d:
         z.extractall(d)
     exe=path/'SlowDesk.exe'
     data=path/'SlowDeskData'
-    assert exe.read_bytes()==(root/'build/v08/SlowDesk.exe').read_bytes()
+    assert exe.read_bytes()==(root/'build/rc4/SlowDesk.exe').read_bytes()
     for index in range(3):
         proc=subprocess.Popen([exe,'--gpu','--probe'] if index==0 else [exe],cwd=root)
         try:

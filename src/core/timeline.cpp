@@ -1,4 +1,6 @@
 #include "scene.hpp"
+#include "orchard_motion.hpp"
+#include "season_motion.hpp"
 #include <cmath>
 #include <algorithm>
 namespace {
@@ -12,6 +14,11 @@ void Scene::update(double t,double pet){
     blendLight(t);
     poses.clear();
     auto at=[&](Part p,double x,double y,double a=1.){
+        // A soft exclusion around the eyes also covers airborne weather particles.
+        if(p==SeasonBit&&world.form!=3){
+            const double dx=x+8-world.catX,dy=y+8-(world.catY-44+21*world.curl-13*world.lift);
+            a*=ease((dx*dx+dy*dy-520)/680);
+        }
         if(a>.002)poses.push_back({p,int(round(x*scale)),int(round(y*scale)),float(unit(a))});
     };
     auto draw=[&](Part p,Clip c,int n,double x,double y,int light=0,double alpha=1.,bool rev=false){
@@ -26,13 +33,39 @@ void Scene::update(double t,double pet){
     const bool turningPage=v.cover>=1&&pageTime>=0&&pageTime<1.32;
     const int page=turningPage?key(Desk,pageTime/1.32):key(Cover,v.cover);
     const Clip book=turningPage?Desk:Cover;
+    const bool orchardView=!compact&&!v.zone&&!customGround;
+    const double appleAge=t-v.appleAt;
+    if(orchardView){
+        const bool windy=g.weather==3;
+        const double gust=std::max(0.,t-v.leaves);
+        const double shake=gust<2.5?sin(gust*15)*exp(-gust*1.8):0;
+        const double air=(windy?.63:.24)*sin(2.04*t)+.14*sin(3.1*t);
+        constexpr int branch[][2]={{47,97},{100,44},{153,96},{197,72}};
+        for(int i=0;i<4;i++){
+            const double sway=air+.19*sin(t*1.62+i*1.7)+shake*(1.22+.1*i);
+            draw(Part(Twig0+i),Sprig,key(Sprig,.5+.5*sway),branch[i][0]+3*sway,
+                 branch[i][1]+1.5*sway,light,.93,i%2!=0);
+        }
+        auto a=bough::fruit(appleAge,air*3);
+        if(v.pickAppleAt>=v.appleAt&&appleAge<4.8)a.opacity=a.shadow=0;
+        if(a.shadow>.002)draw(WindfallShade,AppleShade,0,a.x,242,0,a.shadow);
+        draw(Windfall,OrchardApple,key(OrchardApple,.5+a.angle*.5),a.x,a.y,light,a.opacity);
+        for(int j=0;j<3;j++){
+            double u=fmod(t/(windy?5.:12.)+.33*j,1.);
+            if(u>.57)continue;
+            u/=.57;
+            double px=86+33*j+(windy?179:91)*u+12*sin(u*9+j);
+            draw(Part(Leaf0+j),Drift,int(u*31+j*4)%16,px,72+19*j+107*u+7*sin(12*u+j),
+                 light,.88*sin(pi*u));
+        }
+    }
     if(!compact){
     if(!customGround&&(light||v.peek>=0)&&!v.lampOff){
         double f=(night?.9:.64)+.035*sin(t*1.8)+.02*sin(t*.6);
         // The window and porch lamp have different centres in each painting.
         struct Lamps{int wx,wy,px,py;};
-        constexpr Lamps lights[]={{400,134,314,107},{400,135,308,102},{399,137,315,97},
-                                   {402,130,314,97},{402,140,317,98},{400,134,312,103}};
+        constexpr Lamps lights[]={{400,134,314,107},{395,139,314,99},{392,138,311,98},
+                                   {395,137,314,98},{398,136,314,98},{400,134,312,103}};
         auto [wx,wy,px,py]=lights[v.zone];
         at(Glow,wx-66,wy-66,f);at(Glow,px-66,py-66,f*.69);
         if(!v.zone)at(Pane,298,77,night?.95:.72);
@@ -117,7 +150,11 @@ void Scene::update(double t,double pet){
             c=Nuzzle;n=key(c,fmod(age-1,1.35)/1.35);
         }
         if(!v.pet&&c.first==Rest.first&&v.activity==life::Free){
-            if(t-v.wash<3.3){c=Wash;n=key(c,(t-v.wash)/3.3);}
+            if(orchardView&&appleAge>=0&&appleAge<2.15&&!v.reading&&!g.running&&!v.resting&&!v.meditation&&!g.drink){
+                if(!v.right){c=FollowApple;n=key(c,appleAge/2.15);}
+                else {c=Watch;n=key(c,.5+.5*sin(pi*appleAge/2.15));}
+            }
+            else if(t-v.wash<3.3){c=Wash;n=key(c,(t-v.wash)/3.3);}
             else if(t-v.nearAt<1.6){c=Watch;n=key(c,.5+(v.right?-.5:.5)*v.look);}
             else if((v.reading||g.running)&&!v.pausedReading){c=Study;n=key(c,v.studyPhase/4.2);}
         }
@@ -129,6 +166,13 @@ void Scene::update(double t,double pet){
             constexpr Clip chew[]={Nibble,DogNibble,LambNibble,RabbitNibble};
             c=chew[v.pet];n=key(c,v.activity==life::Offer?.11*v.reach:
                 std::max(.11*v.reach,age/2.6));
+        }else if(c.first==Rest.first&&season::attentive(v)&&!compact&&
+                 !customGround&&t-v.leaves>=0&&t-v.leaves<2.25&&(v.zone||v.pet)){
+            constexpr Clip reactions[]={Watch,DogCurious,LambCurious,RabbitCurious};
+            c=reactions[v.pet];
+            const double u=(t-v.leaves)/2.25;
+            if(!v.pet&&u>.55){c=Nuzzle;n=key(c,(u-.55)/.45);}
+            else n=key(c,v.pet?u:.5+(v.right?.5:-.5)*sin(pi*u/.55));
         }else if(v.pet&&c.first==Rest.first&&t-v.nearAt<1.6&&v.activity==life::Free){
             constexpr Clip watch[]={Watch,DogWatch,LambWatch,RabbitWatch};
             c=watch[v.pet];n=key(c,.5+(v.right?-.5:.5)*v.look);
@@ -226,11 +270,19 @@ void Scene::update(double t,double pet){
     }
     const int fill=int(g.stock[0]>0)+2*int(g.stock[1]>0)+4*int(g.stock[2]>0);
     draw(Hamper,Basket,fill,293,291,light);
+    const double toss=t-v.pickAppleAt;
+    if(orchardView&&toss>=0&&toss<1.14){
+        const double f=unit(toss/.78);
+        draw(Windfall,OrchardApple,key(OrchardApple,.8-.76*f),
+             114+179*ease(f),233+54*f-37*sin(pi*f),light,ease((.78-toss)*10));
+        if(toss>.63)at(Star,286,266-21*(toss-.63),sin(pi*(toss-.63)/.51));
+    }
     if(g.stock[2])at(Star,295,265,.4+.39*cos(t*2.3));
     }
     bool snow=v.zone==3;
     if(v.zone)atlas.load(sprites[SeasonBit],Flurry,snow?0:v.zone==4?1:v.zone==5?2:3,scale);
-    if(t-v.leaves<3.6)for(int i=0;i<11;i++){
+    if(v.zone&&!customGround)season::paint(v,t,at,draw);
+    else if(t-v.leaves<3.6)for(int i=0;i<11;i++){
         double d=unit((t-v.leaves-.08*i)/2.7);
         at(v.zone?SeasonBit:Petal,74+5*i+28*sin(d*5+i),86+130*d,sin(pi*d));
     }
@@ -251,8 +303,8 @@ void Scene::update(double t,double pet){
             at(SeasonBit,u,21+f*271,(.5+.12*(j%4))*sin(pi*f));
         }
     }else if(!v.rain&&!night&&!snow){
-        at(sin(16*t)>0?Wing:Butterfly,122+37*cos(t*.61),124+16*sin(t*.95)+4*sin(t*4));
-        for(int i=0;i<(v.zone>=4?10:3);i++){
+        if(v.zone!=2||t-v.leaves>7)at(sin(16*t)>0?Wing:Butterfly,122+37*cos(t*.61),124+16*sin(t*.95)+4*sin(t*4));
+        for(int i=0;i<(v.zone>=4?10:orchardView?0:3);i++){
             double f=fmod(t*(.089+.012*(i%3))+i*.327,1.);
             at(v.zone?SeasonBit:Petal,58+(43*i)%172+19*sin(f*8+i)+27*f,67+f*190,.86*sin(f*pi));
         }

@@ -8,7 +8,7 @@ struct Sprite {
     int w{},h{};std::vector<Pixel> pixels;unsigned version{};
     int frame=-1,shade=-1;bool flipped{};
 };
-enum Part {Ground,Body,Face,Blink,Heart,Steam,Butterfly,Wing,Glint,Petal,Notice,Malt,Reading,TeaTable,Can,PlotA,PlotB,PlotC,PlotD,Berry,Fruit,CarrotArt,Hamper,Glow,Pane,Fly,Ring0,Ring1,Ring2,Ring3,SkyDisk,Drizzle,Dew,Grain,Plaything,Bite,BubbleArt,BoatArt,Cushion,SeasonBit,BookmarkArt,PinLight,Star,WindLine,Fish,FishTail,Bloom0,Bloom1,Bloom2,Bloom3,Bloom4,Bloom5,Bloom6,Bloom7,Bloom8,Bloom9,Bloom10,Bloom11,Bloom12,Bloom13,Bloom14,Bloom15,Stem,Shade,Count};
+enum Part {Ground,Body,Face,Blink,Heart,Steam,Butterfly,Wing,Glint,Petal,Notice,Malt,Reading,TeaTable,Can,PlotA,PlotB,PlotC,PlotD,Berry,Fruit,CarrotArt,Hamper,Glow,Pane,Fly,Ring0,Ring1,Ring2,Ring3,SkyDisk,Drizzle,Dew,Grain,Plaything,Bite,BubbleArt,BoatArt,Cushion,SeasonBit,BookmarkArt,PinLight,Star,WindLine,Fish,FishTail,Bloom0,Bloom1,Bloom2,Bloom3,Bloom4,Bloom5,Bloom6,Bloom7,Bloom8,Bloom9,Bloom10,Bloom11,Bloom12,Bloom13,Bloom14,Bloom15,Stem,Shade,Twig0,Twig1,Twig2,Twig3,Leaf0,Leaf1,Leaf2,Windfall,WindfallShade,Sails,SnowFigure,Quills,Blossom,FireLight,Count};
 struct Pose {Part part;int x,y;float alpha;};
 struct Scene {
     double scale;

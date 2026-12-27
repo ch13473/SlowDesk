@@ -2,7 +2,7 @@
 #include "garden.hpp"
 #include <string>
 namespace life {
-enum Spot {Plot1,Plot2,Plot3,Plot4,Cup,Book,Pond,Sky,BasketSpot,WindowLight,Canopy,Cat,Bubble,Food,Spots,None};
+enum Spot {Plot1,Plot2,Plot3,Plot4,Cup,Book,Pond,Sky,BasketSpot,WindowLight,Canopy,GroundApple,Cat,Bubble,Food,Spots,None};
 struct Area {int x,y,w,h;};
 inline constexpr Area areas[]={{97,247,44,40},{141,252,44,40},{185,257,44,40},{229,262,44,40},
     {58,178,76,48},{303,202,66,47},{363,257,86,53},{223,43,44,46},{274,268,40,40}};
@@ -13,6 +13,10 @@ inline constexpr const wchar_t* animals[]={L"橘猫",L"小狗",L"小白羊",L"�
 inline constexpr const wchar_t* toys[]={L"追毛线球",L"追彩球",L"追风铃",L"追小花"};
 inline constexpr const wchar_t* treats[]={L"小鱼干",L"狗饼干",L"三叶草",L"小胡萝卜"};
 inline constexpr const wchar_t* greetings[]={L"举爪招手",L"歪头握手",L"点头问好",L"侧耳听听"};
+inline constexpr Area landmarks[]={{36,50,156,85},{54,30,106,106},{44,37,144,122},
+    {43,48,117,115},{33,41,166,95},{32,43,166,95}};
+inline constexpr const wchar_t* gestures[]={L"轻摇树梢  ·  看苹果落地",L"拨动风车  ·  借一阵风",
+    L"轻点杉树  ·  唤来流萤",L"摇落松雪  ·  堆个雪人",L"摇落樱花  ·  送你一朵",L"轻摇枫树  ·  寻找小刺猬"};
 struct World {
     int zone{},pet{};
     bool quietView{},restricted{},sleepy{},lampOff{},dragged{},reading{},resting{},meditation{},guiding{};
@@ -34,7 +38,10 @@ struct World {
     bool bubblesOn{};
     Game game;
     int light{},catX=192,catY=232;
-    double hello=-1;
+    double hello=-1,appleAt=-40,pickAppleAt=-40;
+    bool appleReady{},externalGarden{};
+    int snowStage{};
+    double millPhase{},millBoost{};
     double gait{},curl{},stride{},stretch{},turn{};
     bool right{},releasing{};
     double sow[plots]{-10,-10,-10,-10},watered[plots]{-10,-10,-10,-10},picked[plots]{-10,-10,-10,-10};
@@ -50,7 +57,8 @@ struct World {
             return {};
         }
         if(i==WindowLight)return {380,107,45,45};
-        if(i==Canopy)return {64,71,66,60};
+        if(i==GroundApple)return appleReady&&!quietView&&!meditation&&form==0&&!zone&&!externalGarden?Area{103,226,22,20}:Area{};
+        if(i==Canopy)return externalGarden?Area{64,71,66,60}:landmarks[zone];
         if(form==3&&i!=Pond&&i!=Sky)return {};
         if(i==Bubble)return bubblesOn&&!meditation?Area{bubbleX-13,bubbleY-13,26,26}:Area{};
         if((quietView||meditation)&&i!=Cat&&i!=Sky)return {};

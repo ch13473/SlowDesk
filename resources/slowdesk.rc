@@ -3,8 +3,8 @@
 51 10 "orchard.sdp"
 #include "field.rc"
 1 VERSIONINFO
-FILEVERSION 1,0,0,2
-PRODUCTVERSION 1,0,0,2
+FILEVERSION 1,0,0,4
+PRODUCTVERSION 1,0,0,4
 FILEOS 0x40004
 FILETYPE 1
 BEGIN
@@ -13,9 +13,9 @@ BEGIN
   BLOCK "040904b0"
   BEGIN
    VALUE "FileDescription", "SlowDesk Desktop Companion"
-   VALUE "FileVersion", "1.0.0.2"
+   VALUE "FileVersion", "1.0.0.4"
    VALUE "ProductName", "SlowDesk"
-   VALUE "ProductVersion", "1.0.0-rc2"
+   VALUE "ProductVersion", "1.0.0-rc4"
   END
  END
  BLOCK "VarFileInfo"

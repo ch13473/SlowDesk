@@ -1,11 +1,10 @@
-// All resident sprites reuse the original 480 x 360 camera. Each new animal shares the
-// same animation controller, with poses evaluated through an independent 3D model.
-async function seasons(tracks,urls){
+// RC4 injects the painted rigs. Older GLB storyboard tools retain their 3D renderer.
+async function seasons(tracks,urls,paintFriend=renderFriend){
   const base=tracks.filter(t=>t.pose);
   if(base.length!==9||base.reduce((n,t)=>n+t.count,0)!==244)throw Error('unknown pose layout');
   for(const [idx,key] of ['Dog','Lamb','Rabbit'].entries()){
     for(const clip of base){
-      tracks.push({...clip,name:key+clip.name,draw:(g,k)=>renderFriend(g,idx+1,clip.pose(k/clip.count,k/(clip.count-1)))});
+      tracks.push({...clip,name:key+clip.name,draw:(g,k)=>paintFriend(g,idx+1,clip.pose(k/clip.count,k/(clip.count-1)))});
     }
   }
   function add(name,w,h,draw,count=1){
@@ -95,7 +94,7 @@ async function seasons(tracks,urls){
       const carry=smooth(Math.min(k/8,1)),sway=k<9?0:(k-16)/7;
       const pose={carry,sway,look:-sway*.76,ear:.58*sway,earFar:-.38*sway,
         blink:k<9?.7*span(0,.26,.41,.84,k/8):0};
-      if(kind)renderFriend(g,kind,pose);else malt(g,pose);
+      if(kind)paintFriend(g,kind,pose);else malt(g,pose);
     }
   });
   tracks.push({name:'Cover',w:72,h:58,count:19,x:36,y:48,draw(g,k){
@@ -136,12 +135,12 @@ async function seasons(tracks,urls){
         blink:(kind===3?.43:.65)*jaw+.82*taste,
         happy:.56*taste,ear:(kind===3?1.6:1)*span(.04,.12,.18,.31,u)-.5*span(.44,.56,.66,.8,u),
         earFar:.77*span(.29,.36,.43,.57,u),wave:kind===1?.38*span(0,.14,.19,.37,u):0};
-      if(kind)renderFriend(g,kind,pose);else malt(g,pose);
+      if(kind)paintFriend(g,kind,pose);else malt(g,pose);
     }
   });
   for(let kind=1;kind<4;kind++)tracks.push({
     name:['','DogWatch','LambWatch','RabbitWatch'][kind],w:120,h:96,count:13,x:60,y:84,
-    draw(g,k){let look=k/6-1;renderFriend(g,kind,{look,ear:look*.79,t:look*.52})}
+    draw(g,k){let look=k/6-1;paintFriend(g,kind,{look,ear:look*.79,t:look*.52})}
   });
   const snack=tracks.find(c=>c.name==='Treat');
   add('Portion',32,30,(g,k)=>{

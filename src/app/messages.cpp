@@ -44,7 +44,9 @@ void App::command(int id){
         play.style(state.settings);
         if(id!=8&&id<=420){
             const auto& v=play.view;
-            play.tell(std::wstring(life::zoneNames[v.zone])+L"  ·  "+life::petNames[v.pet]+(v.quietView?L"  ·  清静模式":L""),state.clock.elapsed,2.);
+            if(id>=400&&id<406&&p.hit()&&!v.compact()&&!v.externalGarden){
+                play.tell(std::wstring(life::zoneNames[v.zone])+L"  ·  "+life::gestures[v.zone],state.clock.elapsed,2.);
+            }else play.tell(std::wstring(life::zoneNames[v.zone])+L"  ·  "+life::petNames[v.pet]+(v.quietView?L"  ·  清静模式":L""),state.clock.elapsed,2.);
         }
         refresh=true;
     }
@@ -57,7 +59,7 @@ void App::hitRegion(bool replace){
     const auto& v=play.view;
     const auto cat=v.area(life::Cat);
     const auto bubble=v.area(life::Bubble);
-    int variant=(v.carryingFood?128:0)+(v.activity==life::Offer?(v.right?64:32):0)+v.form*8+4*int(v.table())+2*int(v.meditation)+int(v.quietView);
+    int variant=((v.externalGarden?6:v.zone)*512)+(v.area(life::GroundApple).w?256:0)+(v.carryingFood?128:0)+(v.activity==life::Offer?(v.right?64:32):0)+v.form*8+4*int(v.table())+2*int(v.meditation)+int(v.quietView);
     if(!replace&&cat.x==hitX&&cat.y==hitY&&minimal==variant&&bubble.x==bubbleLeft&&bubble.y==bubbleTop)return;
     HRGN all=CreateRectRgn(0,0,0,0);
     if(!all)throw E_FAIL;
@@ -204,7 +206,8 @@ LRESULT App::message(HWND w,UINT m,WPARAM u,LPARAM l){
             }else if(pressed!=life::None&&pressed==play.view.spot(int(cur.x/g.scale),int(cur.y/g.scale))){
                 auto rev=play.view.game.revision;
                 play.click(pressed,state);
-                if(pressed==life::Bubble)audio.cue(12);
+                if(pressed==life::GroundApple)audio.cue(2);
+                else if(pressed==life::Bubble)audio.cue(12);
                 else if(pressed==life::Pond)audio.cue(11);
                 else if(rev!=play.view.game.revision||pressed==life::Canopy||pressed==life::WindowLight)audio.cue(4);
             }

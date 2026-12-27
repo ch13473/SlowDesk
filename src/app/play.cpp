@@ -1,4 +1,5 @@
 #include "play.hpp"
+#include "core/orchard_motion.hpp"
 #include <windows.h>
 #include <ctime>
 #include <cmath>
@@ -26,6 +27,10 @@ void Play::sky(){
 }
 void Play::style(const Settings& settings){
     if(view.activity==Offer&&(view.form!=settings.form||view.pet!=settings.pet))view.activity=Free;
+    if(view.zone!=settings.zone||view.form!=settings.form){
+        view.leaves=view.appleAt=view.pickAppleAt=-40;view.appleReady=false;
+        view.millBoost=view.millPhase=0;view.snowStage=0;
+    }
     view.form=settings.form;view.restricted=settings.restricted;
     coordinates();
     view.zone=settings.zone;
@@ -101,7 +106,14 @@ void Play::describe(const Session& session){
     else if(hover==Cat)view.label=std::wstring(petNames[view.pet])+L"  ·  轻点抚摸，长按问好";
     else if(hover==Bubble)view.label=L"点破泡泡";
     else if(hover==WindowLight)view.label=view.lampOff?L"点亮窗灯":L"轻点窗灯";
-    else if(hover==Canopy)view.label=L"轻摇树梢";
+    else if(hover==GroundApple&&view.appleReady)view.label=L"轻点苹果  ·  收进篮子";
+    else if(hover==Canopy){
+        view.label=view.externalGarden?L"轻摇树梢":gestures[view.zone];
+        if(view.zone==3&&!view.externalGarden&&view.snowStage){
+            constexpr const wchar_t* steps[]={L"",L"再摇一下  ·  堆上脑袋",L"再摇一下  ·  戴上帽子",L"轻摇松树  ·  重新堆雪人"};
+            view.label=steps[view.snowStage];
+        }
+    }
     else if(hover==Pond)view.label=L"池畔小憩  ·  饮水、远眺或起身";
     else if(hover==Sky)view.label=L"日月  ·  天气与昼夜";
     else if(hover==Book)view.label=view.reading?L"一起翻一页":g.running?L"结束陪读  ·  "+durationText(g.reading):g.reading?L"继续上次陪读":L"打开书  ·  安静陪读";
@@ -118,7 +130,24 @@ void Play::click(int spot,const Session& s){
         return;
     }
     if(spot==WindowLight){view.lampOff=view.peek>=0||view.light?!view.lampOff:false;view.peek=s.clock.elapsed;return;}
-    if(spot==Canopy){view.leaves=s.clock.elapsed;return;}
+    if(spot==GroundApple&&view.area(GroundApple).w){
+        view.pickAppleAt=s.clock.elapsed;view.appleReady=false;
+        return;
+    }
+    if(spot==Canopy){
+        const double t=s.clock.elapsed;
+        if(view.zone&&!view.externalGarden){
+            if(t-view.leaves<.24)return;
+            if(view.zone==3)view.snowStage=view.snowStage%3+1;
+            if(view.activity==Free)decide=std::max(decide,t+3.6);
+        }
+        view.leaves=t;
+        if(!view.zone&&!view.externalGarden&&t-view.appleAt>=bough::duration){
+            view.appleAt=t;
+            if(!view.pet&&view.activity==Free)decide=std::max(decide,t+2.45);
+        }
+        return;
+    }
     if(spot==Pond)view.tapWater=s.clock.elapsed;
     if(spot<plots){
         auto b=view.game.beds[spot];
@@ -312,6 +341,15 @@ void life::Play::animate(double t,bool hold){
     if(view.activity==Come||view.activity==Doze)target=192;
     if(view.activity==Stroll)target=age<5.?312:age<10.?161:192;
     if(view.compact())target=std::clamp(target,161.,312.);
+    if(view.zone==1&&!view.compact()&&!view.externalGarden){
+        // Integrate velocity instead of changing the rotor's angle at the click.
+        const double gustAge=t-view.leaves;
+        const double goal=(g.weather==3?.094:.036)+(gustAge>=0&&gustAge<3.4?.24:0);
+        view.millBoost+=(goal-view.millBoost)*(1-std::exp(-dt*(goal>view.millBoost?4.:1.35)));
+        view.millPhase=std::fmod(view.millPhase+dt*view.millBoost,1.);
+    }
+    const double appleAge=t-view.appleAt;
+    view.appleReady=appleAge>=1.85&&appleAge<4.16&&view.pickAppleAt<view.appleAt;
     double air=t-view.bubbles;
     view.bubblesOn=air>=0&&air<12&&t-view.burst>.85;
     if(view.bubblesOn){

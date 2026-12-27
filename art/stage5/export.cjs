@@ -2,19 +2,21 @@
 const fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
 const {execFileSync}=require('node:child_process');
 process.chdir(path.resolve(__dirname,'../..'));
-const dir='out/v08/';fs.mkdirSync(dir,{recursive:true});
+const dir='out/rc4/';fs.mkdirSync(dir,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
   const page=await browser.newPage({offline:true});
-  for(const k of ['stage4/rig','stage4/garden','stage5/malt','stage5/orchard','seasons/friends','seasons/seasons'])await page.addScriptTag({path:'art/'+k+'.js'});
+  for(const k of ['stage4/rig','stage4/garden','stage5/bough','stage5/malt','stage5/orchard','seasons/painted','seasons/landmarks','seasons/seasons'])await page.addScriptTag({path:'art/'+k+'.js'});
   const png=p=>'data:image/png;base64,'+fs.readFileSync(p).toString('base64');
-  const urls=Object.fromEntries(['Meadow','Forest','Snow','Spring','Autumn'].map(id=>[id,png('art/seasons/paintings/'+id.toLowerCase()+'.png')]));
+  const urls=Object.fromEntries(['Meadow','Forest','Snow','Spring','Autumn'].map(id=>[id,png('art/seasons/rc4/'+id.toLowerCase()+'.png')]));
   const list=await page.evaluate(async ([url,urls])=>{
     window.list=await paintOrchard(url);
-    await seasons(window.list,urls);
+    await seasons(window.list,urls,paintFriend);
+    orchardExtras(window.list);
+    landmarks(window.list);
     return list.map(({name,w,h,count,x,y})=>({name,w,h,count,x,y}))
-  },[png('art/stage4/paintings/A.png'),urls]);
+  },[png('art/stage5/sunlit.png'),urls]);
   const file=fs.openSync(dir+'asset.raw','w');
   for(const [i,r] of list.entries()){
     if(r.count>8)console.log(r.name,r.count);

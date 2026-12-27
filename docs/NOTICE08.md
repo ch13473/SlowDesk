@@ -1,4 +1,4 @@
-# SlowDesk 1.0.0-rc2 素材与依赖说明
+# SlowDesk 1.0.0-rc4 素材与依赖说明
 
 程序离线使用以下十段录音。各原始文件页均标记为公有领域（Public domain）。保留下列署名及页面，方便按原始条目复核。时长为处理后的素材时长。
 
@@ -22,3 +22,5 @@ SlowDesk 对录音做了截取、滤波、音量调整、限幅及单声道 24 k
 程序使用 Windows 系统组件和静态链接的 MSVC 运行库。构建使用 CMake、Ninja、MSVC 和 Windows SDK。美术导出、录音处理与预览制作另用 Node.js、Playwright、Chrome、Python 和 FFmpeg，这些工具不附在便携包内。程序无需下载解码器、访问网络或录制麦克风。
 
 上述录音的公有领域标记仅涉及对应原始文件。本项目尚未指定开源许可证，代码、美术与音乐的权利归相应权利人所有。
+
+六处场景的背景与伙伴设定参考由 GPT 生图辅助制作。RC4 的角色动作和场景互动由项目分层绘制，见 art/stage5 和 art/seasons/rc4、painted.js 与 landmarks.js。
